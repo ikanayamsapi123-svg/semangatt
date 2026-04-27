@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Semangat 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+  background-size: 800% 800%;
+  animation: bg 10s infinite;
+}
+
+@keyframes bg {
+  0% {background-position:0%}
+  50% {background-position:100%}
+  100% {background-position:0%}
+}
+
+/* ⭐ bintang */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: blink 2s infinite alternate;
+}
+
+/* 🌠 shooting star */
+.shoot {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(white, transparent);
+  transform: rotate(45deg);
+  animation: shoot 2s linear;
+}
+
+@keyframes shoot {
+  0% {opacity:1;}
+  100% {transform: translate(300px,300px) rotate(45deg); opacity:0;}
+}
+
+/* 💕 love */
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(100vh); opacity:0;}
+  50% {opacity:1;}
+  100% {transform: translateY(-10vh); opacity:0;}
+}
+
+/* ✨ sparkle */
+.sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+  0% {opacity:0;}
+  50% {opacity:1;}
+  100% {opacity:0;}
+}
+
+/* layar awal */
+.start {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(0,0,0,0.6);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+}
+
+input {
+  padding: 10px;
+  border-radius: 15px;
+  border: none;
+}
+
+/* chat */
+.chat {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* 💬 bubble super */
+.bubble {
+  position: relative;
+  padding: 20px 25px;
+  border-radius: 25px;
+  max-width: 320px;
+  cursor: pointer;
+  text-align: center;
+
+  background: linear-gradient(135deg, #ff6b81, #a18cd1, #70a1ff);
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+
+  box-shadow: 
+    0 0 15px rgba(255,255,255,0.6),
+    0 10px 25px rgba(0,0,0,0.4);
+
+  animation: pop 0.5s ease, float 3s ease-in-out infinite;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 30px;
+  border: 12px solid transparent;
+  border-top-color: #a18cd1;
+}
+
+@keyframes pop {
+  from {transform: scale(0.7); opacity:0;}
+  to {transform: scale(1); opacity:1;}
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+  100% {transform: translateY(0);}
+}
+
+/* pilihan */
+.choices {
+  display: none;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.yes {
+  padding: 10px 20px;
+  border-radius: 15px;
+  background: #ff6b81;
+  color: white;
+  cursor: pointer;
+}
+
+.no {
+  padding: 10px 20px;
+  border-radius: 15px;
+  background: gray;
+  color: white;
+  position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="start" id="start">
+  <div class="card">
+    <h2>Masukin nama 💖</h2>
+    <input id="nama">
+    <br><br>
+    <button onclick="mulai()">Masuk ✨</button>
+  </div>
+</div>
+
+<div class="chat" id="chat">
+  <div class="bubble" onclick="gantiText()" id="bubble">Klik aku ✨</div>
+
+  <div class="choices" id="choices">
+    <div class="yes" onclick="alert('Nah gitu dong 😎💖')">Semangat!</div>
+    <div class="no" id="noBtn">Engga</div>
+  </div>
+</div>
+
+<script>
+// ⭐ bintang
+for (let i = 0; i < 70; i++) {
+  let s = document.createElement("div");
+  s.className = "star";
+  s.style.top = Math.random()*100+"vh";
+  s.style.left = Math.random()*100+"vw";
+  document.body.appendChild(s);
+}
+
+// 🌠 shooting star
+setInterval(()=>{
+  let sh = document.createElement("div");
+  sh.className = "shoot";
+  sh.style.top = Math.random()*50+"vh";
+  sh.style.left = Math.random()*50+"vw";
+  document.body.appendChild(sh);
+  setTimeout(()=>sh.remove(),2000);
+},1500);
+
+// 💕 love
+setInterval(()=>{
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💖";
+  h.style.left = Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},800);
+
+// ✨ sparkle
+setInterval(()=>{
+  let sp = document.createElement("div");
+  sp.className = "sparkle";
+  sp.style.top = Math.random()*100+"vh";
+  sp.style.left = Math.random()*100+"vw";
+  document.body.appendChild(sp);
+  setTimeout(()=>sp.remove(),1500);
+},200);
+
+let namaUser = "";
+let klik = 0;
+
+function mulai(){
+  namaUser = document.getElementById("nama").value;
+  if(namaUser==="") return alert("Isi dulu 😤");
+
+  document.getElementById("start").style.display = "none";
+  document.getElementById("chat").style.display = "flex";
+  gantiText();
+}
+
+function gantiText(){
+  const pesan = [
+    `Semangat ${namaUser}! 💪`,
+    `${namaUser} kamu hebat 💖`,
+    `Jangan nyerah ya ${namaUser} ✨`,
+    `${namaUser} pasti bisa 🌈`
+  ];
+
+  document.getElementById("bubble").innerText =
+    pesan[Math.floor(Math.random()*pesan.length)];
+
+  klik++;
+
+  if(klik >= 3){
+    document.getElementById("choices").style.display = "flex";
+  }
+}
+
+// tombol kabur 😈
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", ()=>{
+  noBtn.style.position = "absolute";
+  noBtn.style.top = Math.random()*80 + "vh";
+  noBtn.style.left = Math.random()*80 + "vw";
+});
+</script>
+
+</body>
+</html>
